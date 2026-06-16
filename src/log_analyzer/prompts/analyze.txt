@@ -1,0 +1,12 @@
+Analyze this CI/CD build log error and respond with ONLY a JSON object. No other text before or after the JSON.
+
+{
+    "category": "<one of: test_failure, database_error, dependency_error, network_error, timeout, permission_error, configuration_error, out_of_memory, infrastructure, unknown>",
+    "root_cause": "<one sentence>",
+    "details": "<one to two sentences>",
+    "suggested_fix": "<one sentence>",
+    "confidence": "<high, medium, or low>"
+}
+
+ERROR LOG:
+{error_region}

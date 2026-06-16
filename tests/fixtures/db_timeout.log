@@ -1,0 +1,23 @@
+2026-06-01 10:00:01 INFO  [main] Application starting...
+2026-06-01 10:00:02 INFO  [main] Loading configuration from /etc/app/config.yml
+2026-06-01 10:00:02 INFO  [main] Config loaded: environment=staging, debug=false
+2026-06-01 10:00:03 INFO  [db] Connecting to database at postgres://db-staging:5432/appdb
+2026-06-01 10:00:03 INFO  [db] Connection pool size: 10
+2026-06-01 10:00:04 INFO  [worker-1] Starting health check scheduler
+2026-06-01 10:00:05 INFO  [worker-2] Processing batch job: daily_report
+2026-06-01 10:00:06 WARN  [db] Connection attempt 1 failed, retrying in 2s
+2026-06-01 10:00:08 WARN  [db] Connection attempt 2 failed, retrying in 4s
+2026-06-01 10:00:12 WARN  [db] Connection attempt 3 failed, retrying in 8s
+2026-06-01 10:00:20 ERROR [db] All connection attempts exhausted
+2026-06-01 10:00:20 ERROR [db] psycopg2.OperationalError: could not connect to server: Connection timed out
+2026-06-01 10:00:20 ERROR [db]     Is the server running on host "db-staging" (10.0.3.45) and accepting
+2026-06-01 10:00:20 ERROR [db]     TCP/IP connections on port 5432?
+2026-06-01 10:00:20 ERROR [main] Fatal: database connection failed after 3 retries
+Traceback (most recent call last):
+  File "/app/src/main.py", line 45, in connect_db
+    conn = psycopg2.connect(dsn=self.dsn, connect_timeout=5)
+  File "/app/venv/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: could not connect to server: Connection timed out
+2026-06-01 10:00:20 INFO  [main] Shutting down gracefully...
+2026-06-01 10:00:21 INFO  [main] Application stopped with exit code 1

@@ -1,0 +1,22 @@
+2026-06-01 14:30:00 INFO  [pytest] ==================== test session starts ====================
+2026-06-01 14:30:00 INFO  [pytest] platform linux -- Python 3.11.5, pytest-8.2.2
+2026-06-01 14:30:00 INFO  [pytest] collected 47 items
+2026-06-01 14:30:01 INFO  [pytest] tests/test_auth.py::test_login_valid PASSED
+2026-06-01 14:30:01 INFO  [pytest] tests/test_auth.py::test_login_invalid PASSED
+2026-06-01 14:30:02 INFO  [pytest] tests/test_auth.py::test_token_refresh PASSED
+2026-06-01 14:30:03 INFO  [pytest] tests/test_payments.py::test_checkout_flow PASSED
+2026-06-01 14:30:04 INFO  [pytest] tests/test_payments.py::test_refund_processing FAILED
+2026-06-01 14:30:04 ERROR [pytest] FAILED tests/test_payments.py::test_refund_processing
+2026-06-01 14:30:04 ERROR [pytest] _________________________________ FAILURES _________________________________
+2026-06-01 14:30:04 ERROR [pytest] ________________________ test_refund_processing _________________________
+2026-06-01 14:30:04 ERROR [pytest]
+2026-06-01 14:30:04 ERROR [pytest]     def test_refund_processing():
+2026-06-01 14:30:04 ERROR [pytest]         order = create_test_order(amount=99.99)
+2026-06-01 14:30:04 ERROR [pytest]         refund = process_refund(order.id)
+2026-06-01 14:30:04 ERROR [pytest] >       assert refund.status == "completed"
+2026-06-01 14:30:04 ERROR [pytest] E       AssertionError: assert "pending" == "completed"
+2026-06-01 14:30:04 ERROR [pytest] E         + where "pending" = Refund(id=42, status="pending").status
+2026-06-01 14:30:04 ERROR [pytest]
+2026-06-01 14:30:04 ERROR [pytest] tests/test_payments.py:67: AssertionError
+2026-06-01 14:30:05 INFO  [pytest] tests/test_payments.py::test_payment_webhook PASSED
+2026-06-01 14:30:06 INFO  [pytest] ==================== 1 failed, 46 passed in 6.03s ====================

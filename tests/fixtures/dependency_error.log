@@ -1,0 +1,11 @@
+2026-06-01 09:15:00 INFO  [pip] Collecting fastapi==0.115.0
+2026-06-01 09:15:01 INFO  [pip] Downloading fastapi-0.115.0-py3-none-any.whl
+2026-06-01 09:15:02 INFO  [pip] Collecting pydantic>=2.0
+2026-06-01 09:15:03 INFO  [pip] Downloading pydantic-2.8.0-py3-none-any.whl
+2026-06-01 09:15:04 INFO  [pip] Collecting numpy==1.26.4
+2026-06-01 09:15:05 ERROR [pip] ERROR: Could not find a version that satisfies the requirement numpy==1.26.4
+2026-06-01 09:15:05 ERROR [pip] ERROR: No matching distribution found for numpy==1.26.4
+2026-06-01 09:15:05 ERROR [pip] Note: Python 3.13 requires numpy>=2.1.0. Version 1.26.4 is not compatible.
+2026-06-01 09:15:05 WARN  [build] pip install failed with exit code 1
+2026-06-01 09:15:05 ERROR [build] Build stage FAILED: dependency installation
+2026-06-01 09:15:06 INFO  [build] Pipeline terminated
